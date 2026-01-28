@@ -1,0 +1,27 @@
+[project]
+name = "todo-list"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "click>=8.3.1",
+    "flit>=3.12.0",
+    "pydantic>=2.12.5",
+]
+
+
+[project.scripts]
+read_todos = "main:read_todos"
+add_todo = "main:add_todo"
+delete_todo = "main:delete_todo"
+update = "main:update_todo"
+mark_done = "main:mark_done"
+mark_in_progress = "main:mark_in_progress"
+
+[build-system]
+requires = ["flit_core<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.flit.module]
+name = "main"
