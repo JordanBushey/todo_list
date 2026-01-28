@@ -12,6 +12,7 @@ dependencies = [
 
 
 [project.scripts]
+todo = "main:cli"
 read_todos = "main:read_todos"
 add_todo = "main:add_todo"
 delete_todo = "main:delete_todo"

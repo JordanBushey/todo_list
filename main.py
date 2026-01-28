@@ -1,10 +1,15 @@
 import click
-from pydantic import BaseModel
 from datetime import datetime
 import json
 
 
-@click.command()
+@click.group()
+def cli():
+    """ A simple todo list cli application """
+    pass
+
+
+@cli.command("add")
 @click.argument("todo_text")
 def add_todo(todo_text: str) -> None:
     dt = datetime.now()
@@ -31,7 +36,7 @@ def add_todo(todo_text: str) -> None:
         file.write(json.dumps(todo_list))
 
 
-@click.command()
+@cli.command("read")
 @click.argument("status", default="all")
 def read_todos(status: str) -> None:
     with open("todos.json") as file:
@@ -54,7 +59,7 @@ def read_todos(status: str) -> None:
                     print(f"id: {todo['id']}, {todo['description']}, {todo['status']}")
 
 
-@click.command()
+@cli.command("mark-done")
 @click.argument("id")
 def mark_done(id: str) -> None:
     with open("todos.json") as file:
@@ -66,7 +71,7 @@ def mark_done(id: str) -> None:
         file.write(json.dumps(todo_list))
 
 
-@click.command()
+@cli.command("mark-in-progress")
 @click.argument("id")
 def mark_in_progress(id: str) -> None:
     with open("todos.json") as file:
@@ -78,7 +83,7 @@ def mark_in_progress(id: str) -> None:
         file.write(json.dumps(todo_list))
 
 
-@click.command()
+@cli.command("delete")
 @click.argument("delete_id")
 def delete_todo(delete_id: int) -> None:
     with open("todos.json") as file:
@@ -91,7 +96,7 @@ def delete_todo(delete_id: int) -> None:
         file.write(json.dumps(todo_list))
 
 
-@click.command()
+@cli.command("update")
 @click.argument("id")
 @click.argument("todo_text")
 def update_todo(id: str, todo_text: str) -> None:
@@ -107,3 +112,7 @@ def update_todo(id: str, todo_text: str) -> None:
     with open("todos.json", "w") as file:
         print(todo_list)
         file.write(json.dumps(todo_list))
+
+
+if __name__ == "__main__":
+    cli()
